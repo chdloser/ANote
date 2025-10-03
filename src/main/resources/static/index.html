@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>笔记管理应用</title>
+  <!-- 生产版 Vue 及路由 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js"></script>
+  <!-- 全局样式 -->
+  <link rel="stylesheet" href="src/styles/global.css">
+</head>
+<body>
+  <div id="app">
+    <router-view></router-view> <!-- 确保路由出口存在 -->
+  </div>
+  <script type="module">
+    // 正确引入路由配置（注意路径）
+    import { createAppRouter } from './src/router/router.js';
+    const { createApp } = Vue;
+    const app = createApp({
+      // 根组件可以为空，但必须存在
+      template: '<router-view></router-view>'
+    });
+    
+    app.use(createAppRouter());
+    app.mount('#app');
+  </script>
+</body>
+</html>
